@@ -1,0 +1,10 @@
+cat <<'EOF' > configs/cloud-init.txt
+#cloud-config
+package_upgrade: true
+packages:
+  - nginx
+runcmd:
+  - |
+    echo "<html><body><h1>Welcome, Judith Igboabuchukwu</h1><p>Cloud Support Engineering Environment - Online</p></body></html>" > /var/www/html/index.html
+  - systemctl restart nginx
+EOF
